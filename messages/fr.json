@@ -1132,7 +1132,7 @@
   },
   "LegalPage": {
     "title": "Notice légale",
-    "subtitle": "Mis à jour le 10 octobre 2026",
+    "subtitle": "Mis à jour le 29 novembre 2026",
     "description": "Vous trouverez ci-dessous les mentions légales, la politique de confidentialité, la gestion des cookies et les conditions d'utilisation de CROUStillant.",
     "legal": {
       "title": "Mentions légales",
@@ -1163,7 +1163,7 @@
       "part4": {
         "title": "Hébergement",
         "content": [
-          "Le site est hébergé sur des serveurs administrés par Paul Bayfield, situés en France (Paris et Lille).",
+          "Le site est auto-hébergé. Hébergeur : Paul Bayfield, région parisienne (Île-de-France), France. Contact : paul@bayfield.dev. Le serveur principal est situé en Île-de-France et la base d'archive des journaux à Lille.",
           "Le trafic transite par le réseau de Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, États-Unis), qui assure la diffusion et la protection du site."
         ]
       },
@@ -1189,14 +1189,15 @@
         "title": "Responsable du traitement",
         "content": [
           "Le responsable du traitement est Paul Bayfield, pour CROUStillant Développement. Pour toute question : croustillant@bayfield.dev",
-          "Le site fonctionne sans compte, sans formulaire et sans publicité. Vos données ne sont ni vendues, ni louées, ni utilisées à des fins de profilage."
+          "Le site fonctionne sans compte et sans publicité. Vos données ne sont ni vendues, ni louées, ni utilisées à des fins de profilage."
         ]
       },
       "part2": {
         "title": "Données collectées",
         "content": [
-          "Mesure d'audience : nous utilisons Umami, un outil hébergé sur nos propres serveurs, qui ne dépose aucun cookie et ne vous suit pas d'un site à l'autre. Il enregistre les pages consultées, la provenance de la visite, le type d'appareil, le navigateur, le système d'exploitation, la langue et le pays, ainsi que certaines actions (un clic sur un bouton, par exemple). Votre adresse IP n'est pas conservée par cet outil.",
+          "Mesure d'audience : nous utilisons Umami, un outil hébergé sur nos propres serveurs, qui ne dépose aucun cookie et ne vous suit pas d'un site à l'autre. Il enregistre les pages consultées, la provenance de la visite, le type d'appareil, le navigateur, le système d'exploitation, la langue et le pays, ainsi que certaines actions (un clic sur un bouton, par exemple). Votre adresse IP n'est pas conservée par cet outil. Vous pouvez désactiver cette mesure d'audience à tout moment depuis la page Paramètres, rubrique « Informations personnelles ».",
           "Journaux techniques : les requêtes adressées à notre API sont enregistrées avec leur date, l'adresse demandée, les en-têtes techniques transmis par votre navigateur (dont l'adresse IP et le User-Agent) et une empreinte hachée de l'adresse IP.",
+          "Signalements : lorsque vous signalez une erreur sur un plat, le plat concerné et le motif choisi sont transmis à notre outil de mesure d'audience. Aucune information vous concernant n'y est jointe.",
           "Aucune autre donnée personnelle n'est collectée."
         ]
       },
@@ -1204,19 +1205,21 @@
         "title": "Finalités et base légale",
         "content": [
           "Ces données servent à détecter et bloquer les abus, à assurer la sécurité et la disponibilité du service, et à connaître l'usage qui en est fait afin de l'améliorer.",
-          "Ces traitements reposent sur notre intérêt légitime (article 6.1.f du RGPD) à sécuriser le service et à en mesurer l'audience."
+          "Ces traitements reposent sur notre intérêt légitime (article 6.1.f du RGPD) à sécuriser le service et à en mesurer l'audience.",
+          "La mesure d'audience respecte les conditions fixées par la CNIL pour être dispensée de consentement (article 82 de la loi Informatique et Libertés) : elle sert uniquement à produire des statistiques anonymes sur l'usage du site, n'est pas croisée avec d'autres données, ses données sont conservées 25 mois au maximum et vous pouvez vous y opposer."
         ]
       },
       "part4": {
         "title": "Durée de conservation",
         "content": [
-          "Les journaux techniques sont conservés trois mois sur la base de données principale, puis archivés sur une base de données distante, également située en France."
+          "Les journaux techniques sont conservés trois mois sur la base de données principale, puis archivés sur une base de données distante, située à Lille. Ils sont supprimés un an après leur enregistrement.",
+          "Les données de mesure d'audience sont conservées 25 mois au maximum."
         ]
       },
       "part5": {
         "title": "Destinataires et localisation des données",
         "content": [
-          "Toutes les données sont stockées en France (Paris et Lille). Seuls les membres de l'équipe chargés de l'administration du service y ont accès.",
+          "Toutes les données sont stockées en France : sur le serveur principal en Île-de-France et, pour les journaux archivés, à Lille. Seuls les membres de l'équipe chargés de l'administration du service y ont accès.",
           "Cloudflare, qui achemine et protège le trafic, traite votre adresse IP et des données techniques de connexion. Ce traitement peut impliquer un transfert hors de l'Union européenne, encadré par les clauses contractuelles types et le Data Privacy Framework.",
           "Lorsque vous affichez une carte, votre navigateur télécharge les fonds de carte directement auprès de CARTO et d'OpenStreetMap, qui reçoivent alors votre adresse IP.",
           "Les liens vers des services externes (Google Maps, Marmiton, agendas en ligne…) ne transmettent aucune donnée tant que vous ne cliquez pas dessus."
@@ -1244,13 +1247,14 @@
         "title": "Cookies",
         "content": [
           "Le site ne dépose aucun cookie publicitaire ni de suivi. C'est pourquoi aucun bandeau de consentement ne vous est présenté.",
-          "Un seul cookie peut être déposé : NEXT_LOCALE, qui mémorise la langue choisie lorsque vous en changez. Il est supprimé à la fermeture du navigateur."
+          "Un seul cookie est déposé : NEXT_LOCALE, qui mémorise la langue d'affichage du site. Il est supprimé à la fermeture du navigateur. Nécessaire au fonctionnement du site, il ne requiert pas votre consentement."
         ]
       },
       "part2": {
         "title": "Stockage local",
         "content": [
           "Vos préférences (thème, restaurants favoris, plats suivis, région favorite, options d'affichage et d'accessibilité), les notifications de plats déjà envoyées et les bandeaux que vous avez fermés sont enregistrés dans le stockage local de votre navigateur. Ces informations restent sur votre appareil.",
+          "Si vous désactivez la mesure d'audience, ce choix est lui aussi enregistré dans le stockage local de votre navigateur. Il est conservé même si vous supprimez vos données depuis la page Paramètres.",
           "Vous pouvez les effacer depuis la page Paramètres du site, ou en supprimant les données du site dans votre navigateur."
         ]
       },

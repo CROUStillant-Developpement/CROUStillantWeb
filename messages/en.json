@@ -1131,7 +1131,7 @@
   },
   "LegalPage": {
     "title": "Legal notices",
-    "subtitle": "Updated on 10 October 2026",
+    "subtitle": "Updated on 29 November 2026",
     "description": "Below you will find the legal information, privacy policy, cookie policy and terms of use of CROUStillant.",
     "legal": {
       "title": "Legal information",
@@ -1162,7 +1162,7 @@
       "part4": {
         "title": "Hosting",
         "content": [
-          "The site is hosted on servers administered by Paul Bayfield, located in France (Paris and Lille).",
+          "The site is self-hosted. Host: Paul Bayfield, Paris region (Île-de-France), France. Contact: paul@bayfield.dev. The main server is located in Île-de-France and the log archive database in Lille.",
           "Traffic passes through the network of Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, United States), which delivers and protects the site."
         ]
       },
@@ -1188,14 +1188,15 @@
         "title": "Data controller",
         "content": [
           "The data controller is Paul Bayfield, for CROUStillant Développement. For any question: croustillant@bayfield.dev",
-          "The site works without accounts, forms or advertising. Your data is never sold, rented or used for profiling."
+          "The site works without accounts and without ads. Your data is never sold, rented or used for profiling."
         ]
       },
       "part2": {
         "title": "Data collected",
         "content": [
-          "Audience measurement: we use Umami, a tool hosted on our own servers, which sets no cookies and does not track you across sites. It records the pages viewed, where the visit came from, the device type, browser, operating system, language and country, as well as some actions (a click on a button, for example). Your IP address is not kept by this tool.",
+          "Audience measurement: we use Umami, a tool hosted on our own servers, which sets no cookies and does not track you across sites. It records the pages viewed, where the visit came from, the device type, browser, operating system, language and country, as well as some actions (a click on a button, for example). Your IP address is not kept by this tool. You can turn this audience measurement off at any time from the Settings page, under “Personal information”.",
           "Technical logs: requests sent to our API are recorded with their date, the address requested, the technical headers sent by your browser (including the IP address and User-Agent) and a hashed fingerprint of the IP address.",
+          "Reports: when you report a mistake on a dish, the dish and the reason you picked are sent to our audience measurement tool. Nothing about you is attached.",
           "No other personal data is collected."
         ]
       },
@@ -1203,19 +1204,21 @@
         "title": "Purposes and legal basis",
         "content": [
           "This data is used to detect and block abuse, to keep the service secure and available, and to understand how it is used in order to improve it.",
-          "This processing is based on our legitimate interest (Article 6(1)(f) GDPR) in securing the service and measuring its audience."
+          "This processing is based on our legitimate interest (Article 6(1)(f) GDPR) in securing the service and measuring its audience.",
+          "Audience measurement meets the conditions set by the CNIL to be exempt from consent (article 82 of the French Data Protection Act): it is only used to produce anonymous statistics on how the site is used, is not combined with other data, its data is kept for 25 months at most and you can object to it."
         ]
       },
       "part4": {
         "title": "Data retention",
         "content": [
-          "Technical logs are kept for three months on the main database, then archived on a remote database, also located in France."
+          "Technical logs are kept for three months on the main database, then archived on a remote database, located in Lille. They are deleted one year after being recorded.",
+          "Audience measurement data is kept for 25 months at most."
         ]
       },
       "part5": {
         "title": "Recipients and data location",
         "content": [
-          "All data is stored in France (Paris and Lille). Only the team members who administer the service have access to it.",
+          "All data is stored in France: on the main server in Île-de-France and, for archived logs, in Lille. Only the team members who administer the service have access to it.",
           "Cloudflare, which routes and protects traffic, processes your IP address and technical connection data. This processing may involve a transfer outside the European Union, governed by standard contractual clauses and the Data Privacy Framework.",
           "When you display a map, your browser downloads the map tiles directly from CARTO and OpenStreetMap, which then receive your IP address.",
           "Links to external services (Google Maps, Marmiton, online calendars…) send no data until you click on them."
@@ -1243,13 +1246,14 @@
         "title": "Cookies",
         "content": [
           "The site sets no advertising or tracking cookies. That is why you are not shown a consent banner.",
-          "A single cookie may be set: NEXT_LOCALE, which remembers the language you chose when you switch. It is deleted when you close your browser."
+          "A single cookie is set: NEXT_LOCALE, which remembers the language the site is shown in. It is deleted when you close your browser. As it is needed for the site to work, it does not require your consent."
         ]
       },
       "part2": {
         "title": "Local storage",
         "content": [
           "Your preferences (theme, favourite restaurants, followed dishes, favourite region, display and accessibility options), the dish notifications already sent and the banners you have dismissed are saved in your browser's local storage. This information stays on your device.",
+          "If you turn audience measurement off, that choice is also saved in your browser's local storage. It is kept even if you delete your data from the Settings page.",
           "You can clear it from the site's Settings page, or by deleting the site's data in your browser."
         ]
       },
