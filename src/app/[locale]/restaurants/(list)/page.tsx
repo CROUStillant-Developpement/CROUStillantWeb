@@ -1,5 +1,5 @@
 import RestaurantsPage from "@/components/restaurants/restaurants-page";
-import { getRestaurants } from "@/services/restaurant-service";
+import { getRestaurants, getVegetarianRestaurants } from "@/services/restaurant-service";
 import { getRegions } from "@/services/region-service";
 import type { Metadata } from "next";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -21,9 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Restaurants() {
-  const [restaurants, regions] = await Promise.all([
+  const [restaurants, regions, vegetarian] = await Promise.all([
     getRestaurants(),
     getRegions(),
+    getVegetarianRestaurants(),
   ]);
 
   if (!restaurants.success || !regions.success) {
@@ -45,9 +46,15 @@ export default async function Restaurants() {
   // Everything passed to the client component below is serialised into the
   // HTML. The list, its filters and the map never read these fields, and they
   // made up most of the megabyte the 900 restaurants weighed.
+  // The vegetarian filter is optional: without the list (API error), it is
+  // simply not offered.
+  const vegetarianCodes = new Set(vegetarian.success ? vegetarian.data.map((r) => r.code) : []);
   const listRestaurants = restaurants.data.map(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    ({ jours_ouvert, acces, email, telephone, ...restaurant }) => restaurant
+    ({ jours_ouvert, acces, email, telephone, ...restaurant }) => ({
+      ...restaurant,
+      vegetarien: vegetarianCodes.has(restaurant.code),
+    })
   );
 
   return (

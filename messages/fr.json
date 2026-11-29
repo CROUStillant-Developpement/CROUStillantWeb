@@ -186,10 +186,6 @@
   },
   "RestaurantPage": {
     "menuOfTheDay": "Menu du {date}",
-    "vegetarianFilter": {
-      "label": "Végétarien",
-      "hint": "Seuls les entrées et plats annoncés végétariens par le restaurant sont affichés."
-    },
     "live": {
       "live": "En direct",
       "liveDescription": "Le menu se met à jour tout seul dès qu'il change.",
@@ -306,7 +302,9 @@
     "additionnal": {
       "title": "Filtres additionnels",
       "open": "Ouvert maintenant",
-      "accessibility": "Accessible aux PMR"
+      "accessibility": "Accessible aux PMR",
+      "vegetarian": "Végétarien régulier",
+      "vegetarianHint": "Un plat végétarien annoncé au moins un jour sur deux ces 4 dernières semaines."
     },
     "reset": "Réinitialiser",
     "loading": "Chargement",
@@ -358,8 +356,7 @@
   "MealCard": {
     "findRecipe": "Rechercher la recette de {dish} sur Marmiton",
     "followDish": "Suivre {dish}",
-    "unfollowDish": "Ne plus suivre {dish}",
-    "hiddenByVegetarianFilter": "{count, plural, one {# plat non végétarien masqué} other {# plats non végétariens masqués}}"
+    "unfollowDish": "Ne plus suivre {dish}"
   },
   "DishTags": {
     "types": {

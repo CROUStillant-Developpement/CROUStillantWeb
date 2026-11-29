@@ -186,10 +186,6 @@
   },
   "RestaurantPage": {
     "menuOfTheDay": "Menu of {date}",
-    "vegetarianFilter": {
-      "label": "Vegetarian",
-      "hint": "Only starters and mains announced vegetarian by the restaurant are shown."
-    },
     "live": {
       "live": "Live",
       "liveDescription": "The menu updates by itself as soon as it changes.",
@@ -306,7 +302,9 @@
     "additionnal": {
       "title": "Additional filters",
       "open": "Open now",
-      "accessibility": "Accessibility for PRM"
+      "accessibility": "Accessibility for PRM",
+      "vegetarian": "Regularly vegetarian",
+      "vegetarianHint": "A vegetarian main announced at least one day out of two over the last 4 weeks."
     },
     "reset": "Reset filters",
     "loading": "Loading...",
@@ -358,8 +356,7 @@
   "MealCard": {
     "findRecipe": "Find the recipe for {dish} on Marmiton",
     "followDish": "Follow {dish}",
-    "unfollowDish": "Unfollow {dish}",
-    "hiddenByVegetarianFilter": "{count, plural, one {# non-vegetarian dish hidden} other {# non-vegetarian dishes hidden}}"
+    "unfollowDish": "Unfollow {dish}"
   },
   "DishTags": {
     "types": {

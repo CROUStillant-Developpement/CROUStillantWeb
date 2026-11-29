@@ -55,6 +55,7 @@ export interface Restaurant {
   ouvert: boolean; // Is the restaurant currently open?
   type?: TypeRestaurant; // Catering type
   actif: boolean; // Is the restaurant active?
+  vegetarien?: boolean; // Regularly announces a vegetarian main (set by the list page, /restaurants/vegetariens)
 }
 
 // Types for TypeRestaurant

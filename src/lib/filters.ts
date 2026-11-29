@@ -4,6 +4,7 @@ export interface Filters {
   search: string;
   isPmr: boolean;
   isOpen: boolean;
+  isVegetarian: boolean;
   crous: number;
   restaurantCityAsc: boolean;
   restaurantCityDesc: boolean;
@@ -17,6 +18,7 @@ export const DEFAULT_FILTERS: Filters = {
   search: "",
   isPmr: false,
   isOpen: false,
+  isVegetarian: false,
   crous: -1,
   restaurantCityAsc: false,
   restaurantCityDesc: false,
@@ -37,6 +39,7 @@ export const filtersFromSearchParams = (searchParams: {
   search: searchParams.get("search") || "",
   isPmr: searchParams.get("ispmr") === "true",
   isOpen: searchParams.get("open") === "true",
+  isVegetarian: searchParams.get("vegetarien") === "true",
   crous: parseInt(searchParams.get("region") || "-1", 10),
   restaurantCityAsc: searchParams.get("restaurantCityAsc") === "true",
   restaurantCityDesc: searchParams.get("restaurantCityDesc") === "true",
@@ -63,6 +66,7 @@ export const filterRestaurants = (
   return restaurants.filter((restaurant) => {
     const matchesPmr = !filters.isPmr || restaurant.ispmr;
     const matchesOpen = !filters.isOpen || restaurant.ouvert;
+    const matchesVegetarian = !filters.isVegetarian || restaurant.vegetarien === true;
     const matchesRegion =
       filters.crous === -1 || restaurant.region.code === filters.crous;
     const matchesRestaurantType =
@@ -88,6 +92,7 @@ export const filterRestaurants = (
       matchesSearch &&
       matchesPmr &&
       matchesOpen &&
+      matchesVegetarian &&
       matchesRegion &&
       matchesRestaurantType &&
       matchesNearMe
@@ -100,6 +105,7 @@ export const buildQueryString = (filters: Filters): string => {
   if (filters.search) queryString.set("search", filters.search);
   if (filters.isPmr) queryString.set("ispmr", "true");
   if (filters.isOpen) queryString.set("open", "true");
+  if (filters.isVegetarian) queryString.set("vegetarien", "true");
   if (filters.crous !== -1) queryString.set("region", filters.crous.toString());
   if (filters.restaurantCityAsc) queryString.set("restaurantCityAsc", "true");
   if (filters.restaurantCityDesc) queryString.set("restaurantCityDesc", "true");
