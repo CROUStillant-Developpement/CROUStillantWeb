@@ -1066,7 +1066,34 @@
     "filterByType": "Filtrer par type de plat",
     "allTypes": "Tous",
     "vegetarianOnly": "Végétarien",
-    "openDish": "Voir où et quand {name} est servi"
+    "openDish": "Voir où et quand {name} est servi",
+    "rankings": "Classements",
+    "finder": {
+      "title": "Rechercher un plat",
+      "placeholder": "Rechercher un plat : frites, curry, tarte aux pommes...",
+      "filters": "Filtrer la recherche",
+      "allTypes": "Tous",
+      "vegetarian": "Végétarien",
+      "results": "{count, plural, one {# plat trouvé} other {# plats trouvés}}",
+      "noResults": "Aucun plat trouvé pour « {query} » 😢",
+      "error": "La recherche est indisponible pour le moment, réessayez dans quelques instants.",
+      "spellings": "{count, plural, one {{formatted} écriture} other {{formatted} écritures}}"
+    },
+    "popular": {
+      "title": "Au menu",
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "periodDay": "Les plats servis dans le plus de restaurants le {date}.",
+      "periodWeek": "Les plats servis dans le plus de restaurants du {from} au {to}.",
+      "noMenuToday": "Aucun menu publié pour aujourd'hui pour le moment.",
+      "noMenuWeek": "Aucun menu publié pour cette semaine pour le moment.",
+      "restaurants": "{count, plural, one {# restaurant} other {# restaurants}}"
+    },
+    "byType": {
+      "title": "Les plus servis par type",
+      "description": "Depuis le début du suivi, toutes écritures confondues.",
+      "servings": "{count, plural, one {{formatted} fois} other {{formatted} fois}}"
+    }
   },
   "DishPage": {
     "badge": "Plat",

@@ -16,7 +16,7 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
-import { Plat, TypePlat } from "@/services/types";
+import { Plat, PlatsParType, PlatsPopulaires, TypePlat } from "@/services/types";
 import { useMemo, useState, type ComponentType } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/routing";
@@ -29,10 +29,17 @@ import { Search, Trophy, History, Leaf } from "lucide-react";
 import DishTags from "@/components/restaurants/slug/dish-tags";
 import { DishReportButton, DishTagsInfo } from "@/components/restaurants/slug/dish-feedback";
 import FollowedDishesWeek from "./followed-dishes-week";
+import DishSearch from "./dish-search";
+import PopularDishes from "./popular-dishes";
+import TopDishesByType from "./top-dishes-by-type";
 
 interface DishesPageProps {
-  top100Dishes: Plat[];
-  last100Dishes: Plat[];
+  // Each section is optional: a failed API call hides that section only
+  top100Dishes: Plat[] | null;
+  last100Dishes: Plat[] | null;
+  topByType: PlatsParType | null;
+  popularToday: PlatsPopulaires | null;
+  popularWeek: PlatsPopulaires | null;
 }
 
 // Order of the type filters (AUTRE is never offered: it means "unknown")
@@ -41,55 +48,88 @@ const TYPE_ORDER: TypePlat[] = ["ENTREE", "PLAT", "ACCOMPAGNEMENT", "DESSERT", "
 const CHIP_CLASS =
   "rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-inset transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
-export default function DishesPage({ top100Dishes, last100Dishes }: DishesPageProps) {
+/**
+ * The dishes page: search, followed dishes, what is served today or this
+ * week, the most served dishes per type, then the full rankings.
+ */
+export default function DishesPage({
+  top100Dishes,
+  last100Dishes,
+  topByType,
+  popularToday,
+  popularWeek,
+}: DishesPageProps) {
   const t = useTranslations("DishesPage");
+  const hasRankings = !!top100Dishes || !!last100Dishes;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
+      <DishSearch />
+
       <FollowedDishesWeek />
 
-      <div className="flex flex-wrap gap-3 justify-center md:hidden">
-        <Button asChild variant="secondary" className="rounded-full shadow-xs border-primary/10">
-          <Link href="#top100">{t("top100")}</Link>
-        </Button>
-        <Button asChild variant="secondary" className="rounded-full shadow-xs border-primary/10">
-          <Link href="#last100">{t("last100")}</Link>
-        </Button>
-      </div>
+      <PopularDishes today={popularToday} week={popularWeek} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-8 flex flex-col gap-10"
-        >
-          <DishesTable
-            id="top100"
-            icon={Trophy}
-            title={t("top100")}
-            description={t("top100Description")}
-            dishes={top100Dishes}
-            column="occurrences"
-          />
-        </motion.div>
+      {topByType && <TopDishesByType dishes={topByType} />}
 
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mb-8 flex flex-col gap-10"
-        >
-          <DishesTable
-            id="last100"
-            icon={History}
-            title={t("last100")}
-            description={t("last100Description")}
-            dishes={last100Dishes}
-            column="code"
-          />
-        </motion.div>
-      </div>
+      {hasRankings && (
+        <section aria-labelledby="rankings-title" className="space-y-6">
+          <h2 id="rankings-title" className="text-xl sm:text-2xl font-black uppercase tracking-tight text-primary">
+            {t("rankings")}
+          </h2>
+
+          <div className="flex flex-wrap gap-3 justify-center md:hidden">
+            {top100Dishes && (
+              <Button asChild variant="secondary" className="rounded-full shadow-xs border-primary/10">
+                <Link href="#top100">{t("top100")}</Link>
+              </Button>
+            )}
+            {last100Dishes && (
+              <Button asChild variant="secondary" className="rounded-full shadow-xs border-primary/10">
+                <Link href="#last100">{t("last100")}</Link>
+              </Button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {top100Dishes && (
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="flex flex-col gap-10"
+              >
+                <DishesTable
+                  id="top100"
+                  icon={Trophy}
+                  title={t("top100")}
+                  description={t("top100Description")}
+                  dishes={top100Dishes}
+                  column="occurrences"
+                />
+              </motion.div>
+            )}
+
+            {last100Dishes && (
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="flex flex-col gap-10"
+              >
+                <DishesTable
+                  id="last100"
+                  icon={History}
+                  title={t("last100")}
+                  description={t("last100Description")}
+                  dishes={last100Dishes}
+                  column="code"
+                />
+              </motion.div>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

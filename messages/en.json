@@ -1065,7 +1065,34 @@
     "filterByType": "Filter by dish type",
     "allTypes": "All",
     "vegetarianOnly": "Vegetarian",
-    "openDish": "See where and when {name} is served"
+    "openDish": "See where and when {name} is served",
+    "rankings": "Rankings",
+    "finder": {
+      "title": "Search a dish",
+      "placeholder": "Search a dish: fries, curry, apple pie...",
+      "filters": "Filter the search",
+      "allTypes": "All",
+      "vegetarian": "Vegetarian",
+      "results": "{count, plural, one {# dish found} other {# dishes found}}",
+      "noResults": "No dish found for “{query}” 😢",
+      "error": "Search is unavailable right now, please try again in a moment.",
+      "spellings": "{count, plural, one {{formatted} spelling} other {{formatted} spellings}}"
+    },
+    "popular": {
+      "title": "On the menu",
+      "today": "Today",
+      "week": "This week",
+      "periodDay": "Dishes served in the most restaurants on {date}.",
+      "periodWeek": "Dishes served in the most restaurants from {from} to {to}.",
+      "noMenuToday": "No menu published for today yet.",
+      "noMenuWeek": "No menu published for this week yet.",
+      "restaurants": "{count, plural, one {# restaurant} other {# restaurants}}"
+    },
+    "byType": {
+      "title": "Most served by type",
+      "description": "Since tracking started, all spellings combined.",
+      "servings": "{count, plural, one {{formatted} time} other {{formatted} times}}"
+    }
   },
   "DishPage": {
     "badge": "Dish",

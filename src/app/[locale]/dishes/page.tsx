@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, getLocale } from "next-intl/server";
 import { getLast100Dishes, getTop100Dishes } from "@/services/stats-services";
-import ErrorPage from "@/components/error";
+import { getPopularDishes, getTopDishesByType } from "@/services/dish-service";
 import DishesPage from "@/components/dishes/dishes-page";
 import { PageContainer, PageHeader } from "@/components/page-layout";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -22,20 +22,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Dishes() {
   const t = await getTranslations("DishesPage");
 
-  const top100Dishes = await getTop100Dishes();
-  const last100Dishes = await getLast100Dishes();
-
-  if (!top100Dishes.success || !last100Dishes.success) {
-    return <ErrorPage statusCode={500} />;
-  }
+  // Independent requests, in parallel; each section is hidden if its own
+  // request fails, instead of failing the whole page.
+  const [top100, last100, topByType, today, week] = await Promise.all([
+    getTop100Dishes(),
+    getLast100Dishes(),
+    getTopDishesByType(),
+    getPopularDishes("jour"),
+    getPopularDishes("semaine"),
+  ]);
 
   return (
     <PageContainer>
       <PageHeader title={t("title")} badge={t("description")} />
 
       <DishesPage
-        top100Dishes={top100Dishes.data}
-        last100Dishes={last100Dishes.data}
+        top100Dishes={top100.success ? top100.data : null}
+        last100Dishes={last100.success ? last100.data : null}
+        topByType={topByType.success ? topByType.data : null}
+        popularToday={today.success ? today.data : null}
+        popularWeek={week.success ? week.data : null}
       />
     </PageContainer>
   );

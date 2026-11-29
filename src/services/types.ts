@@ -134,6 +134,22 @@ export interface Plat {
   type?: TypePlat; // Default type of the canonical dish
   vegetarien?: boolean; // Announced as vegetarian
   verifie?: boolean; // Type checked by hand
+  nb_restaurants?: number; // Restaurants serving it over a period (/plats/populaires)
+  nb_libelles?: number; // Raw labels naming it (/plats/recherche)
+}
+
+// Dish types listed on the dishes page (AUTRE is never listed)
+export type TypePlatListe = Exclude<TypePlat, "AUTRE">;
+
+// Types for PlatsParType (/plats/top/types, /plats/populaires): canonical dishes per type
+export type PlatsParType = Record<TypePlatListe, Plat[]>;
+
+// Types for PlatsPopulaires (/plats/populaires)
+export interface PlatsPopulaires {
+  periode: "jour" | "semaine"; // Period
+  debut: string; // First day (DD-MM-YYYY)
+  fin: string; // Last day (DD-MM-YYYY)
+  types: PlatsParType; // Dishes served in the most restaurants, per type
 }
 
 // Types for PlatCanonique (/plats/canoniques/{code})
