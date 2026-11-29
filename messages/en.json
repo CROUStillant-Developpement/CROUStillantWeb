@@ -872,7 +872,13 @@
       "deleteDataConfirmYes": "Yes, delete",
       "deleteDataConfirmNo": "No, cancel",
       "deleteDataSuccessTitle": "Data deleted!",
-      "deleteDataSuccessDescription": "All your data has been successfully deleted."
+      "deleteDataSuccessDescription": "All your data has been successfully deleted.",
+      "analyticsTitle": "Audience measurement",
+      "analyticsDescription": "Anonymous, cookie-free statistics help us improve the site. Turn them off if you'd rather not take part.",
+      "analyticsLink": "Learn more",
+      "analyticsSuccessTitle": "Audience measurement",
+      "analyticsSuccessEnabled": "Thanks! Audience measurement is on.",
+      "analyticsSuccessDisabled": "Audience measurement is off in this browser."
     },
     "seo": {
       "title": "Settings",

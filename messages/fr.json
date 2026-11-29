@@ -873,7 +873,13 @@
       "deleteDataConfirmYes": "Oui, supprimer",
       "deleteDataConfirmNo": "Non, annuler",
       "deleteDataSuccessTitle": "Données supprimées !",
-      "deleteDataSuccessDescription": "Toutes les données ont été supprimées avec succès."
+      "deleteDataSuccessDescription": "Toutes les données ont été supprimées avec succès.",
+      "analyticsTitle": "Mesure d'audience",
+      "analyticsDescription": "Des statistiques anonymes, sans cookie, nous aident à améliorer le site. Désactivez-les si vous préférez ne pas y participer.",
+      "analyticsLink": "En savoir plus",
+      "analyticsSuccessTitle": "Mesure d'audience",
+      "analyticsSuccessEnabled": "Merci ! La mesure d'audience est activée.",
+      "analyticsSuccessDisabled": "La mesure d'audience est désactivée sur ce navigateur."
     },
     "seo": {
       "title": "Paramètres",

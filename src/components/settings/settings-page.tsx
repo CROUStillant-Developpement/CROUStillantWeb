@@ -30,8 +30,9 @@ import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "next-themes";
 import { Link } from "@/i18n/routing";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { TriangleAlert, Trash2, Palette, Languages, Cog, Star, MapPin, Eye, ScrollText, Sparkles, Contrast, ZapOff, Rows3, Type, BookOpen, Utensils, Bell, X } from "lucide-react";
+import { TriangleAlert, Trash2, Palette, Languages, Cog, Star, MapPin, Eye, ScrollText, Sparkles, Contrast, ZapOff, Rows3, Type, BookOpen, Utensils, Bell, X, ChartNoAxesColumn } from "lucide-react";
 import { notificationsSupported } from "@/lib/dish-notifications";
+import { setAnalyticsOptOut, useAnalyticsOptOut } from "@/lib/analytics-opt-out";
 import { useUserPreferences } from "@/store/userPreferencesStore";
 import { useIframeBuilderStore } from "@/store/iframeBuilderStore";
 import { getRegions } from "@/services/region-service";
@@ -81,6 +82,7 @@ export default function SettingsPage() {
   } = useUserPreferences();
 
   const builderStore = useIframeBuilderStore();
+  const analyticsOptedOut = useAnalyticsOptOut();
 
   const localData = useMemo(() => ({
     preferences: {
@@ -207,6 +209,24 @@ export default function SettingsPage() {
     toast({
       title: t("accessibility.textSize.successTitle"),
       description: t("accessibility.textSize.successDescription"),
+    });
+  };
+
+  // The Umami tracker reads the opt-out flag on every send, so the event must
+  // go out while tracking is still on: before opting out, after opting back in.
+  const handleAnalyticsChange = (enabled: boolean) => {
+    if (enabled) {
+      setAnalyticsOptOut(false);
+      umami.event("Settings.Personal.Analytics", { enabled: "true" });
+    } else {
+      umami.event("Settings.Personal.Analytics", { enabled: "false" });
+      setAnalyticsOptOut(true);
+    }
+    toast({
+      title: t("personal.analyticsSuccessTitle"),
+      description: enabled
+        ? t("personal.analyticsSuccessEnabled")
+        : t("personal.analyticsSuccessDisabled"),
     });
   };
 
@@ -638,6 +658,36 @@ export default function SettingsPage() {
         </SettingCard>
 
         <SettingCard title={t("personalTitle")}>
+          <div className="col-span-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-primary/5 bg-card/50 hover:bg-card hover:border-primary/20 transition-all duration-300 group shadow-xs p-6">
+            <div className="flex items-start gap-4">
+              <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <ChartNoAxesColumn className="h-5 w-5 text-primary" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-bold text-lg leading-snug">
+                  {t("personal.analyticsTitle")}
+                </p>
+                <p className="text-sm text-muted-foreground max-w-2xl">
+                  {t("personal.analyticsDescription")}{" "}
+                  <Link
+                    href="/legal#privacy"
+                    className="font-bold underline underline-offset-4 decoration-primary/30 hover:decoration-primary"
+                  >
+                    {t("personal.analyticsLink")}
+                  </Link>
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end shrink-0">
+              <Switch
+                checked={!analyticsOptedOut}
+                onCheckedChange={handleAnalyticsChange}
+                aria-label={t("personal.analyticsTitle")}
+                className="scale-110"
+              />
+            </div>
+          </div>
+
           <div className="col-span-full space-y-6 flex flex-col rounded-2xl border border-primary/5 bg-card/50 hover:bg-card hover:border-primary/20 transition-all duration-300 group shadow-xs p-6 w-full">
             <div className="flex items-start gap-4">
               <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
