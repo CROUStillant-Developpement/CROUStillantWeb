@@ -16,19 +16,19 @@ import { useTranslations } from "next-intl";
 import { useUmami } from "next-umami";
 import {
   EmailShareButton,
-  EmailIcon,
+  EmailLegacyIcon,
   FacebookShareButton,
-  FacebookIcon,
+  FacebookLegacyIcon,
   LinkedinShareButton,
-  LinkedinIcon,
+  LinkedinLegacyIcon,
   RedditShareButton,
-  RedditIcon,
+  RedditLegacyIcon,
   TelegramShareButton,
-  TelegramIcon,
-  TwitterShareButton,
-  TwitterIcon,
+  TelegramLegacyIcon,
+  XShareButton,
+  XLegacyIcon,
   WhatsappShareButton,
-  WhatsappIcon} from "react-share";
+  WhatsappLegacyIcon} from "react-share";
 
 interface QrCodeDialogContentProps {
   title: string;
@@ -159,13 +159,13 @@ export default function QrCodeDialogContent({
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-3 sm:p-4 bg-secondary/10 rounded-3xl border border-primary/5">
                 {[
-                  { Button: FacebookShareButton, Icon: FacebookIcon },
-                  { Button: TwitterShareButton, Icon: TwitterIcon },
-                  { Button: LinkedinShareButton, Icon: LinkedinIcon },
-                  { Button: WhatsappShareButton, Icon: WhatsappIcon },
-                  { Button: TelegramShareButton, Icon: TelegramIcon },
-                  { Button: RedditShareButton, Icon: RedditIcon },
-                  { Button: EmailShareButton, Icon: EmailIcon },
+                  { Button: FacebookShareButton, Icon: FacebookLegacyIcon },
+                  { Button: XShareButton, Icon: XLegacyIcon },
+                  { Button: LinkedinShareButton, Icon: LinkedinLegacyIcon },
+                  { Button: WhatsappShareButton, Icon: WhatsappLegacyIcon },
+                  { Button: TelegramShareButton, Icon: TelegramLegacyIcon },
+                  { Button: RedditShareButton, Icon: RedditLegacyIcon },
+                  { Button: EmailShareButton, Icon: EmailLegacyIcon },
                 ].map(({ Button: ShareBtn, Icon: ShareIcon }, idx) => (
                   <ShareBtn key={idx} url={url} title={title} className="hover:scale-110 active:scale-90 transition-transform">
                     <ShareIcon size={32} round />
