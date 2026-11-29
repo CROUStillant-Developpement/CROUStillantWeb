@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import { Restaurant, Menu, Repas, CategorieTriee } from "@/services/types";
 import { fetchTodayMenuForScreen } from "@/actions/screen-actions";
 import { useMenuEvents } from "@/hooks/useMenuEvents";
 import { useTranslations, useLocale } from "next-intl";
-import { ArrowRight, RefreshCw, Monitor } from "lucide-react";
+import { ArrowRight, Info, RefreshCw, Monitor } from "lucide-react";
 import { getDishName, isInfoLine, isNoise } from "@/lib/dish-tags";
+import { cn } from "@/lib/utils";
 
 const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
 const EVENT_REFRESH_DELAY = 2000; // 2 seconds
@@ -73,43 +75,54 @@ function MealColumn({
   );
 
   return (
-    <div className="flex flex-col min-h-0 bg-zinc-50 rounded-2xl overflow-hidden border border-zinc-200 shadow-xs">
-      <div className="px-8 py-5 bg-white border-b border-zinc-200 shrink-0">
-        <h2 className="text-4xl font-bold flex items-center gap-4 text-zinc-800">
-          <span className="text-5xl">{emoji}</span>
-          <span>{title}</span>
+    <div className="flex flex-col min-h-0 rounded-2xl border border-primary/5 bg-card/50 shadow-xs overflow-hidden">
+      <div className="px-8 py-5 border-b border-primary/5 shrink-0">
+        <h2 className="text-4xl font-extrabold tracking-tight flex items-center gap-4 text-foreground">
+          <span className="text-5xl" aria-hidden="true">{emoji}</span>
+          <span className="truncate">{title}</span>
         </h2>
       </div>
       {/* Wrapper gives the scroll container an explicit height via absolute positioning */}
       <div className="flex-1 min-h-0 relative">
         <div
           ref={scrollRef}
-          className="absolute inset-0 overflow-y-scroll [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-8 py-6"
+          className="absolute inset-0 overflow-y-scroll [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-6 py-6"
         >
-          <div className="space-y-6">
+          <div className="space-y-4">
             {sortedCategories.map((category) => {
               const sortedPlats = [...category.plats]
                 .filter((plat) => !isNoise(plat))
                 .sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0));
               return (
-                <div key={category.code}>
-                  <h3 className="text-sm font-semibold uppercase tracking-widest text-zinc-400 mb-3 px-1">
+                <div
+                  key={category.code}
+                  className="rounded-xl border border-border/20 bg-background/50 px-5 py-4"
+                >
+                  <h3 className="text-2xl font-bold text-foreground mb-4 first-letter:uppercase">
                     {category.libelle}
                   </h3>
                   <ul className="space-y-3">
-                    {sortedPlats.map((plat, i) => (
-                      <li
-                        key={i}
-                        className={
-                          isInfoLine(plat)
-                            ? "flex items-start gap-3 text-2xl italic leading-snug text-zinc-500"
-                            : "flex items-start gap-3 text-2xl leading-snug text-zinc-700"
-                        }
-                      >
-                        <ArrowRight className="h-6 w-6 mt-1 shrink-0 text-zinc-400" />
-                        <span className="first-letter:uppercase">{getDishName(plat)}</span>
-                      </li>
-                    ))}
+                    {sortedPlats.map((plat, i) =>
+                      isInfoLine(plat) ? (
+                        <li
+                          key={i}
+                          className="flex items-start gap-3 rounded-xl bg-muted/50 px-4 py-2 text-xl italic leading-snug text-muted-foreground"
+                        >
+                          <Info className="h-6 w-6 mt-0.5 shrink-0" aria-hidden="true" />
+                          <span className="first-letter:uppercase">{getDishName(plat)}</span>
+                        </li>
+                      ) : (
+                        <li
+                          key={i}
+                          className="flex items-start gap-4 text-2xl font-medium leading-snug text-foreground/90"
+                        >
+                          <span className="mt-1 shrink-0 rounded-full bg-primary/10 p-1 text-primary">
+                            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="first-letter:uppercase">{getDishName(plat)}</span>
+                        </li>
+                      )
+                    )}
                   </ul>
                 </div>
               );
@@ -117,7 +130,7 @@ function MealColumn({
           </div>
         </div>
         {/* Gradient sibling — outside the scroll container so it doesn't affect scrollHeight */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-zinc-50 to-transparent pointer-events-none z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-card to-transparent pointer-events-none z-10" />
       </div>
     </div>
   );
@@ -210,82 +223,115 @@ export default function ScreenPage({
 
   return (
     // fixed inset-0 z-50 takes over the full viewport, bypassing the locale layout's header/footer
-    <div className="fixed inset-0 z-50 bg-white text-zinc-900 flex flex-col overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden select-none">
+    <div className="fixed inset-0 z-50 bg-background text-foreground flex flex-col overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden select-none">
       {/* ── Too-small overlay ── */}
       {isTooSmall && (
-        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-zinc-950/95 text-white text-center px-8">
-          <Monitor className="h-16 w-16 text-zinc-400" />
+        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-background/95 backdrop-blur-sm text-center px-8">
+          <div className="p-4 rounded-2xl bg-primary/10 text-primary">
+            <Monitor className="h-12 w-12" aria-hidden="true" />
+          </div>
           <p className="text-2xl font-bold">{t("tooSmall.title")}</p>
-          <p className="text-base text-zinc-400 max-w-xs leading-relaxed">{t("tooSmall.description")}</p>
+          <p className="text-base text-muted-foreground max-w-xs leading-relaxed">{t("tooSmall.description")}</p>
         </div>
       )}
+
       {/* ── Header ── */}
-      <header className="shrink-0 px-10 py-6 flex items-center justify-between border-b border-zinc-200 bg-zinc-50">
-        <div className="min-w-0 mr-10">
-          <h1 className="text-5xl font-extrabold tracking-tight leading-none truncate text-zinc-900">
-            {restaurant.nom}
-          </h1>
-          <p className="text-2xl text-zinc-400 mt-2 flex items-center gap-4">
-            <span className="truncate">{restaurant.zone}</span>
-            <span className="text-zinc-300 shrink-0">·</span>
-            <span
-              className={`shrink-0 font-semibold ${
-                restaurant.ouvert ? "text-emerald-500" : "text-red-500"
-              }`}
-            >
-              {restaurant.ouvert ? t("open") : t("closed")}
-            </span>
-          </p>
+      <header className="relative shrink-0 px-10 py-6 flex items-center justify-between gap-10 border-b border-primary/5 bg-card/50 overflow-hidden">
+        {/* Same soft glow as the site's page headers */}
+        <div
+          className="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="relative min-w-0 flex items-center gap-6">
+          <Image
+            src="/logo.png"
+            width={88}
+            height={88}
+            alt="CROUStillant"
+            priority
+            className="shrink-0"
+          />
+          <div className="min-w-0">
+            <h1 className="text-5xl font-black tracking-tight leading-none truncate">
+              {restaurant.nom}
+            </h1>
+            <div className="mt-3 flex items-center gap-4 text-2xl text-muted-foreground">
+              <span className="truncate">{restaurant.zone}</span>
+              <span
+                className={cn(
+                  "shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-1 text-xl font-semibold ring-1 ring-inset",
+                  restaurant.ouvert
+                    ? "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20 dark:text-emerald-400"
+                    : "bg-destructive/10 text-destructive ring-destructive/20"
+                )}
+              >
+                <span
+                  className={cn(
+                    "h-2.5 w-2.5 rounded-full",
+                    restaurant.ouvert ? "bg-emerald-500" : "bg-destructive"
+                  )}
+                />
+                {restaurant.ouvert ? t("open") : t("closed")}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="text-right shrink-0 flex flex-col items-end gap-1">
-          <div className="text-7xl font-mono font-bold tabular-nums leading-none text-zinc-900">
+        <div className="relative text-right shrink-0 flex flex-col items-end">
+          <div className="text-7xl font-black tabular-nums leading-none tracking-tight">
             {timeStr}
           </div>
-          <div className="text-xl text-zinc-400 first-letter:uppercase mt-2">{dateStr}</div>
-          <div className="flex items-center gap-2 mt-2">
-            <span
-              className={`h-3 w-3 rounded-full shrink-0 ${
-                isRefreshing
-                  ? "bg-amber-400 animate-pulse"
-                  : "bg-emerald-400 animate-pulse"
-              }`}
-            />
-            <span className="text-base text-zinc-400">{t("live")}</span>
+          <div className="text-xl text-muted-foreground first-letter:uppercase mt-3">
+            {dateStr}
           </div>
         </div>
       </header>
 
       {/* ── Main content ── */}
-      <main className="flex-1 min-h-0 p-5 bg-zinc-100">
+      <main className="flex-1 min-h-0 p-6">
         {meals.length > 0 ? (
           <div
-            className="h-full grid gap-4"
-            style={{ gridTemplateColumns: `repeat(${meals.length}, 1fr)` }}
+            className="h-full grid gap-6"
+            style={{ gridTemplateColumns: `repeat(${meals.length}, minmax(0, 1fr))` }}
           >
             {meals.map((meal) => (
               <MealColumn key={meal.repas.type} {...meal} />
             ))}
           </div>
         ) : (
-          <div className="h-full flex flex-col items-center justify-center gap-6 text-zinc-400">
-            <span className="text-9xl">🍽</span>
-            <p className="text-4xl font-semibold">{t("noMenuToday")}</p>
-            <p className="text-2xl opacity-70">{t("noMenuDescription")}</p>
+          <div className="h-full flex flex-col items-center justify-center gap-6 text-center">
+            <span className="text-9xl" aria-hidden="true">🍽</span>
+            <p className="text-4xl font-bold">{t("noMenuToday")}</p>
+            <p className="text-2xl text-muted-foreground">{t("noMenuDescription")}</p>
           </div>
         )}
       </main>
 
       {/* ── Footer ── */}
-      <footer className="shrink-0 px-10 py-4 flex items-center justify-between border-t border-zinc-200 bg-zinc-50">
-        <span className="text-lg font-semibold text-zinc-400">
-          CROUStillant.menu
-        </span>
-        <div className="flex items-center gap-2 text-zinc-400 text-lg">
-          <RefreshCw
-            className={`h-5 w-5 shrink-0 ${isRefreshing ? "animate-spin" : ""}`}
-          />
-          <span>{t("lastUpdated", { time: lastUpdatedStr })}</span>
+      <footer className="shrink-0 px-10 py-4 flex items-center justify-between border-t border-primary/5 bg-card/50">
+        <div className="flex items-center gap-3">
+          <Image src="/logo.png" width={32} height={32} alt="" aria-hidden="true" />
+          <span className="text-lg font-bold">CROUStillant</span>
+          <span className="text-lg text-muted-foreground">croustillant.menu</span>
+        </div>
+        <div className="flex items-center gap-6 text-lg text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <span
+              className={cn(
+                "h-3 w-3 rounded-full shrink-0 animate-pulse",
+                isRefreshing ? "bg-amber-400" : "bg-emerald-500"
+              )}
+            />
+            {t("live")}
+          </span>
+          <span className="flex items-center gap-2">
+            <RefreshCw
+              className={cn("h-5 w-5 shrink-0", isRefreshing && "animate-spin")}
+              aria-hidden="true"
+            />
+            {t("lastUpdated", { time: lastUpdatedStr })}
+          </span>
         </div>
       </footer>
     </div>
