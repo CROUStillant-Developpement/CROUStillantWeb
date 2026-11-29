@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useUmami } from "next-umami";
 import { toLocalISODateString } from "@/lib/utils";
 import { CalendarMeal } from "@/lib/calendar";
+import { MEAL_ICONS } from "@/lib/meal-icons";
 
 interface MealsDisplayProps {
   selectedDateBreakfast: Repas | null;
@@ -28,7 +29,6 @@ function MealSection({
   repas,
   mealType,
   title,
-  emoji,
   date,
   qrTitle,
   qrDescription,
@@ -37,12 +37,12 @@ function MealSection({
   repas: Repas;
   mealType: CalendarMeal;
   title: string;
-  emoji: string;
   date: Date;
   qrTitle: string;
   qrDescription: string;
   restaurant?: { code: number; nom: string };
 }) {
+  const Icon = MEAL_ICONS[mealType];
   const tCard = useTranslations("RestaurantCard");
   const umami = useUmami();
   const sortedCategories = useMemo(
@@ -53,7 +53,9 @@ function MealSection({
     <Card className="group rounded-2xl border border-primary/5 bg-card/50 hover:border-primary/20 transition-all duration-300 shadow-xs">
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 px-4 pt-4 pb-3 sm:px-6 sm:pt-6 sm:pb-4">
         <CardTitle className="flex min-w-0 items-center gap-2 sm:gap-3 text-xl sm:text-2xl">
-          <span className="text-2xl sm:text-3xl" aria-hidden="true">{emoji}</span>
+          <span className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
+            <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+          </span>
           <span className="font-extrabold tracking-tight truncate">{title}</span>
         </CardTitle>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -144,7 +146,6 @@ export default function MealsDisplay({
           repas={selectedDateBreakfast}
           mealType="matin"
           title={t("breakfast")}
-          emoji="🥞"
           date={date}
           restaurant={restaurant}
           qrTitle={t("qrCode.breakfastTitle", { date: formattedDate })}
@@ -158,7 +159,6 @@ export default function MealsDisplay({
           repas={selectedDateLunch}
           mealType="midi"
           title={t("lunch")}
-          emoji="🍽"
           date={date}
           restaurant={restaurant}
           qrTitle={t("qrCode.lunchTitle", { date: formattedDate })}
@@ -172,7 +172,6 @@ export default function MealsDisplay({
           repas={selectedDateDinner}
           mealType="soir"
           title={t("dinner")}
-          emoji="🍲"
           date={date}
           restaurant={restaurant}
           qrTitle={t("qrCode.dinnerTitle", { date: formattedDate })}

@@ -89,6 +89,7 @@ export function useRestaurantFilters(
       search: "",
       isPmr: false,
       isOpen: false,
+      isVegetarian: false,
       crous: -1,
       restaurantCityAsc: false,
       restaurantCityDesc: false,
