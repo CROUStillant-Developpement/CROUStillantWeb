@@ -12,6 +12,7 @@ const defaultFilters: Filters = {
   search: "",
   isPmr: false,
   isOpen: false,
+  isVegetarian: false,
   crous: -1,
   restaurantCityAsc: false,
   restaurantCityDesc: false,
@@ -80,6 +81,18 @@ describe("filterRestaurants", () => {
       const result = filterRestaurants(list, { ...defaultFilters, isOpen: true });
       expect(result).toHaveLength(1);
       expect(result[0].ouvert).toBe(true);
+    });
+  });
+
+  describe("isVegetarian", () => {
+    it("keeps only regularly vegetarian restaurants", () => {
+      const list = [
+        makeRestaurant({ code: 1, vegetarien: true }),
+        makeRestaurant({ code: 2, vegetarien: false }),
+        makeRestaurant({ code: 3 }),
+      ];
+      const result = filterRestaurants(list, { ...defaultFilters, isVegetarian: true });
+      expect(result.map((r) => r.code)).toEqual([1]);
     });
   });
 
@@ -165,6 +178,10 @@ describe("buildQueryString", () => {
     expect(params.get("search")).toBe("pizza");
     expect(params.get("ispmr")).toBe("true");
     expect(params.has("open")).toBe(false);
+  });
+
+  it("encodes the vegetarian filter", () => {
+    expect(new URLSearchParams(buildQueryString({ ...defaultFilters, isVegetarian: true })).get("vegetarien")).toBe("true");
   });
 
   it("encodes region when not -1", () => {

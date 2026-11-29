@@ -75,7 +75,8 @@ export default function RestaurantsFilters({
   const isSmallScreen = useMediaQuery("(min-width: 550px)", { initializeWithValue: false });
   const t = useTranslations("Filters");
   const umami = useUmami();
-
+  // Only offered when the API returned the vegetarian list (otherwise nothing would match)
+  const hasVegetarian = useMemo(() => restaurants.some((r) => r.vegetarien === true), [restaurants]);
 
   const { display, toggleDisplay } = useUserPreferences();
 
@@ -287,6 +288,24 @@ export default function RestaurantsFilters({
                       {t("additionnal.accessibility")}
                     </label>
                   </div>
+                  {hasVegetarian && (
+                    <div className="flex items-start space-x-2">
+                      <Checkbox
+                        disabled={loading}
+                        id="vegetarian"
+                        onCheckedChange={(checked) =>
+                          setFilters({ ...filters, isVegetarian: checked === true })
+                        }
+                        checked={filters.isVegetarian}
+                      />
+                      <label htmlFor="vegetarian" className="text-sm font-medium leading-none cursor-pointer">
+                        {t("additionnal.vegetarian")}
+                        <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                          {t("additionnal.vegetarianHint")}
+                        </span>
+                      </label>
+                    </div>
+                  )}
                 </div>
               </AccordionContent>
             )}
@@ -622,6 +641,12 @@ export default function RestaurantsFilters({
                     <ActiveFilterBadge
                       text={t("additionnal.open")}
                       onRemove={() => setFilters({ ...filters, isOpen: false })}
+                    />
+                  )}
+                  {filters.isVegetarian && (
+                    <ActiveFilterBadge
+                      text={t("additionnal.vegetarian")}
+                      onRemove={() => setFilters({ ...filters, isVegetarian: false })}
                     />
                   )}
                   {filters.restaurantNameAsc && (
