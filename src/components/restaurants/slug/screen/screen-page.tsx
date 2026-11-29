@@ -6,8 +6,9 @@ import { Restaurant, Menu, Repas, CategorieTriee } from "@/services/types";
 import { fetchTodayMenuForScreen } from "@/actions/screen-actions";
 import { useMenuEvents } from "@/hooks/useMenuEvents";
 import { useTranslations, useLocale } from "next-intl";
-import { ArrowRight, Info, RefreshCw, Monitor } from "lucide-react";
+import { ArrowRight, Info, RefreshCw, Monitor, UtensilsCrossed } from "lucide-react";
 import { getDishName, isInfoLine, isNoise } from "@/lib/dish-tags";
+import { MEAL_ICONS } from "@/lib/meal-icons";
 import { cn } from "@/lib/utils";
 
 const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
@@ -20,15 +21,8 @@ interface ScreenPageProps {
   initialMenu: Menu | null;
 }
 
-function MealColumn({
-  repas,
-  title,
-  emoji,
-}: {
-  repas: Repas;
-  title: string;
-  emoji: string;
-}) {
+function MealColumn({ repas, title }: { repas: Repas; title: string }) {
+  const Icon = MEAL_ICONS[repas.type];
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,7 +72,9 @@ function MealColumn({
     <div className="flex flex-col min-h-0 rounded-2xl border border-primary/5 bg-card/50 shadow-xs overflow-hidden">
       <div className="px-8 py-5 border-b border-primary/5 shrink-0">
         <h2 className="text-4xl font-extrabold tracking-tight flex items-center gap-4 text-foreground">
-          <span className="text-5xl" aria-hidden="true">{emoji}</span>
+          <span className="p-3 rounded-2xl bg-primary/10 text-primary shrink-0">
+            <Icon className="h-10 w-10" aria-hidden="true" />
+          </span>
           <span className="truncate">{title}</span>
         </h2>
       </div>
@@ -199,10 +195,10 @@ export default function ScreenPage({
   const dinner = menu?.repas.find((r) => r.type === "soir") ?? null;
 
   const meals = [
-    breakfast && { repas: breakfast, title: t("breakfast"), emoji: "🥞" },
-    lunch && { repas: lunch, title: t("lunch"), emoji: "🍽" },
-    dinner && { repas: dinner, title: t("dinner"), emoji: "🍲" },
-  ].filter(Boolean) as { repas: Repas; title: string; emoji: string }[];
+    breakfast && { repas: breakfast, title: t("breakfast") },
+    lunch && { repas: lunch, title: t("lunch") },
+    dinner && { repas: dinner, title: t("dinner") },
+  ].filter(Boolean) as { repas: Repas; title: string }[];
 
   const timeStr = now.toLocaleTimeString(locale, {
     hour: "2-digit",
@@ -301,7 +297,9 @@ export default function ScreenPage({
           </div>
         ) : (
           <div className="h-full flex flex-col items-center justify-center gap-6 text-center">
-            <span className="text-9xl" aria-hidden="true">🍽</span>
+            <span className="p-6 rounded-2xl bg-primary/10 text-primary">
+              <UtensilsCrossed className="h-24 w-24" aria-hidden="true" />
+            </span>
             <p className="text-4xl font-bold">{t("noMenuToday")}</p>
             <p className="text-2xl text-muted-foreground">{t("noMenuDescription")}</p>
           </div>
