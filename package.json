@@ -71,7 +71,7 @@
     "@vitest/coverage-v8": "^5.0.2",
     "eslint": "^10.14.0",
     "eslint-config-next": "^16.4.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.32",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
